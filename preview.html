@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farm Demo</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: #87CEEB;
+            overflow: hidden;
+            font-family: Arial;
+        }
+
+        #farm {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        #house {
+            position: absolute;
+            left: 100px;
+            top: 200px;
+            width: 120px;
+            height: 120px;
+            background: orange;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        #streak {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="farm">
+    <div id="streak">Streak: 0</div>
+    <div id="house"></div>
+</div>
+
+<script>
+
+function updateFarm(data) {
+    document.getElementById("streak").innerText =
+        "Streak: " + data.streak;
+
+    const house = document.getElementById("house");
+
+    if (data.streak >= 30) {
+        house.style.background = "green";
+    }
+
+    if (data.streak >= 90) {
+        house.style.background = "gold";
+    }
+}
+
+document.getElementById("house").onclick = function() {
+
+    const payload = {
+        action: "houseTapped",
+        reward: "gold"
+    };
+
+    if (
+        window.webkit &&
+        window.webkit.messageHandlers &&
+        window.webkit.messageHandlers.game
+    ) {
+        window.webkit.messageHandlers.game.postMessage(payload);
+    }
+};
+
+</script>
+
+</body>
+</html>
